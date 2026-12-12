@@ -18,6 +18,24 @@ flowchart LR
     scan -. Errors alarm .-> sns
 ```
 
+## Screenshots
+
+**The real scanner run against a simulated AWS account.** `scripts/local_demo.py` uses [moto](https://github.com/getmoto/moto) to create an account with deliberately bad resources, then runs the same Lambda handlers that run in AWS: the daily scan summary, the SNS alert email, and the `GET /findings` API.
+
+![Local demo output](docs/screenshots/local-demo.png)
+
+**CI on GitHub Actions.** Unit tests plus Terraform fmt, validate and a Checkov security scan.
+
+![GitHub Actions run](docs/screenshots/ci-pipeline.png)
+
+**Test suite.**
+
+![pytest](docs/screenshots/tests.png)
+
+**On my portfolio:** [abhay-naik-portfolio.netlify.app](https://abhay-naik-portfolio.netlify.app/#projects)
+
+![Portfolio card](docs/screenshots/portfolio-card.png)
+
 ## What it checks
 
 | Check | Category | Severity | Why it matters |
@@ -59,6 +77,7 @@ Estimated avoidable spend: $19.65/month
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements-dev.txt
 pytest -v
+python scripts/local_demo.py   # full scan against a simulated account, no AWS needed
 ```
 
 ## Deploy
